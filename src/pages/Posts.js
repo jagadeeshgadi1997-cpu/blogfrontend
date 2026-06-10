@@ -37,26 +37,37 @@ export default function Posts() {
     <div style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem' }}>
 
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between',
-                    alignItems: 'center', marginBottom: '2rem' }}>
-        <h1>Blog Posts</h1>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          {user && (
-            <span style={{ color: '#666' }}>
-              Hello, <strong>{user.username}</strong>
-              {user.is_staff && ' (Admin)'}
-            </span>
-          )}
-          <button
-            onClick={handleLogout}
-            style={{ padding: '8px 16px', background: '#333',
-                     color: '#fff', border: 'none',
-                     borderRadius: '4px', cursor: 'pointer' }}
-          >
-            Logout
-          </button>
-        </div>
-      </div>
+     {/* Header */}
+<div style={{ display: 'flex', justifyContent: 'space-between',
+              alignItems: 'center', marginBottom: '2rem' }}>
+  <h1>Blog Posts</h1>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+    {user && (
+      <span style={{ color: '#666' }}>
+        Hello, <strong>{user.username}</strong>
+        {user.is_staff && ' (Admin)'}
+      </span>
+    )}
+    {user?.is_staff && (
+      <button
+        onClick={() => navigate('/posts/create')}
+        style={{ padding: '8px 16px', background: '#333',
+                 color: '#fff', border: 'none',
+                 borderRadius: '4px', cursor: 'pointer' }}
+      >
+        + New Post
+      </button>
+    )}
+    <button
+      onClick={handleLogout}
+      style={{ padding: '8px 16px', background: '#888',
+               color: '#fff', border: 'none',
+               borderRadius: '4px', cursor: 'pointer' }}
+    >
+      Logout
+    </button>
+  </div>
+</div>
 
       {/* Posts */}
       {posts.length === 0 ? (
